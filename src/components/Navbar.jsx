@@ -1,4 +1,6 @@
-import React from 'react'
+import dayjs from "dayjs"
+import { navIcons, navLinks } from "#constants"
+
 
 const Navbar = () => {
   return (
@@ -6,19 +8,28 @@ const Navbar = () => {
         <div className="">
             <img src="/images/logo.svg" alt="logo" />
             <p className="font-bold">Jerick's Portfolio</p>
+            {/* Navigation Links */}
             <ul>
-                {[
-                    { id: 1, name: "Portfolio" },
-                    { id: 2, name: "Contact" },
-                    { id: 3, name: "Projects" },
-                ].map(({id, name}) => (
+                {navLinks.map(({id, name}) => (
                     <li key={id} className="cursor-pointer">
                         <p>
                         {name}
                         </p>
                     </li>
                 ))}
+            </ul> 
+        </div>
+
+        <div className="">
+            <ul>
+                {navIcons.map(({id, img}) => (
+                    <li key={id}>
+                        <img src={img} alt={`icon-${id}`} className="icon-hover" />
+                    </li>
+                ))}
             </ul>
+
+            <time>{dayjs().format("ddd MMM D h:mm A")}</time>
         </div>
     </nav>
   )
